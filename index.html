@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas Daring Seni Rupa</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet">
+  <style>
+html,body{margin:0;padding:0;height:100%;width:100%;font-family:'Nunito',sans-serif;}
+*{box-sizing:border-box;}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(255,107,53,0.3)}50%{box-shadow:0 0 40px rgba(255,107,53,0.6)}}
+@keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.float-anim{animation:float 3s ease-in-out infinite}
+.float-anim2{animation:float 4s ease-in-out infinite 0.5s}
+.blink-text{animation:blink 1s ease-in-out infinite;font-weight:900;font-size:1.1rem;}
+.slide-up{animation:slideUp 0.6s ease-out forwards}
+.pulse-btn{animation:pulse-glow 2s ease-in-out infinite}
+.spin-slow{animation:spin-slow 20s linear infinite}
+.fade-in{animation:fadeIn 0.5s ease-out forwards}
+
+.page{display:none;width:100%;height:100%;}
+.page.active{display:flex;}
+
+.card-hover{transition:all 0.3s ease;}
+.card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.15);}
+
+.gradient-bg{background:linear-gradient(135deg,#1b5e3f 0%,#2d8659 50%,#ff9800 100%);}
+.gradient-warm{background:linear-gradient(135deg,#ff9800 0%,#ffc107 100%);}
+.gradient-cool{background:linear-gradient(135deg,#2d8659 0%,#4caf50 50%,#66bb6a 100%);}
+
+.quiz-option{transition:all 0.2s ease;cursor:pointer;border:2px solid #e2e8f0;}
+.quiz-option:hover{border-color:#2d8659;background:#e8f5e9;}
+.quiz-option.selected{border-color:#2d8659;background:#e8f5e9;font-weight:700;}
+
+.tab-btn{transition:all 0.2s ease;}
+.tab-btn.active-tab{background:#2d8659;color:#fff;}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#6366f1;border-radius:3px}
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-hidden bg-gray-50"><!-- PAGE 1: DASHBOARD -->
+  <div id="pageDashboard" class="page active gradient-bg flex-col items-center justify-center text-white relative overflow-hidden">
+   <div class="absolute top-10 left-10 opacity-20 spin-slow">
+    <svg width="120" height="120" viewbox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="none" stroke="#f7c948" stroke-width="2" stroke-dasharray="10 5" />
+    </svg>
+   </div>
+   <div class="absolute bottom-10 right-10 opacity-20 spin-slow" style="animation-direction:reverse">
+    <svg width="80" height="80" viewbox="0 0 80 80"><rect x="10" y="10" width="60" height="60" fill="none" stroke="#ff6b35" stroke-width="2" rx="10" stroke-dasharray="8 4" />
+    </svg>
+   </div>
+   <div class="absolute top-20 right-20 opacity-10">
+    <svg width="200" height="200" viewbox="0 0 200 200"><polygon points="100,10 190,150 10,150" fill="none" stroke="#a78bfa" stroke-width="1.5" />
+    </svg>
+   </div>
+   <div class="text-center z-10 slide-up px-4" style="max-width:700px">
+    <div class="mb-6 flex justify-center items-end gap-4">
+     <div class="float-anim">
+      <svg width="100" height="100" viewbox="0 0 100 100">
+       <rect x="15" y="10" width="70" height="50" rx="6" fill="#302b63" stroke="#a78bfa" stroke-width="2" /> <rect x="22" y="17" width="56" height="36" rx="3" fill="#1a1a3e" /> <circle cx="50" cy="30" r="8" fill="none" stroke="#f7c948" stroke-width="1.5" /> <path d="M42 38 L50 28 L58 38" fill="none" stroke="#ff6b35" stroke-width="1.5" /> <rect x="35" y="60" width="30" height="4" rx="2" fill="#a78bfa" /> <rect x="25" y="64" width="50" height="3" rx="1.5" fill="#6366f1" /> <circle cx="35" cy="25" r="2" fill="#ff6b35" /> <circle cx="65" cy="25" r="2" fill="#f7c948" /> <circle cx="35" cy="45" r="2" fill="#34d399" /> <circle cx="65" cy="45" r="2" fill="#f472b6" />
+      </svg>
+     </div>
+     <div class="float-anim2">
+      <svg width="70" height="90" viewbox="0 0 70 90">
+       <ellipse cx="35" cy="50" rx="30" ry="35" fill="#4a4580" stroke="#a78bfa" stroke-width="1.5" /> <circle cx="20" cy="40" r="6" fill="#ff6b35" /> <circle cx="35" cy="35" r="6" fill="#f7c948" /> <circle cx="48" cy="42" r="6" fill="#34d399" /> <circle cx="25" cy="58" r="6" fill="#f472b6" /> <circle cx="42" cy="60" r="6" fill="#60a5fa" /> <ellipse cx="35" cy="70" rx="8" ry="5" fill="#302b63" /> <rect x="52" y="5" width="4" height="30" rx="2" fill="#d4a574" transform="rotate(15,54,20)" /> <path d="M55 5 Q57 -2 59 5" fill="#a78bfa" />
+      </svg>
+     </div>
+    </div>
+    <p class="text-sm tracking-widest uppercase mb-2 opacity-70" style="color:#f7c948">Mata Pelajaran Seni Rupa</p>
+    <h1 id="welcomeTitle" class="text-3xl md:text-5xl font-black mb-3 leading-tight" style="font-family:'Playfair Display',serif;">Selamat Datang di<br>
+      Tugas Daring 2</h1>
+    <p id="dateText" class="text-lg opacity-80 mb-2">📅 Selasa, 21 April 2026</p>
+    <p class="text-sm opacity-60 mb-8">Menanggapi Karya Seni Rupa — Umpan Balik, Dampak &amp; Nilai Karya</p><button onclick="goTo('pageHome')" class="pulse-btn inline-flex items-center gap-3 px-8 py-4 rounded-full text-lg font-extrabold text-white gradient-warm shadow-xl hover:scale-105 transition-transform"> <span>🚀 Ayo Mulai!</span> <i data-lucide="arrow-right" style="width:22px;height:22px"></i> </button>
+   </div>
+  </div><!-- PAGE 2: HOME -->
+  <div id="pageHome" class="page flex-col items-center h-full overflow-auto" style="background:linear-gradient(180deg,#f8f7ff 0%,#eee8ff 100%);">
+   <header class="w-full px-6 py-4 flex items-center justify-between" style="background:linear-gradient(135deg,#1a5c3a,#2d8659);">
+    <div class="flex items-center gap-2 text-white">
+     <svg width="28" height="28" viewbox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#ff9800" /><circle cx="10" cy="11" r="3" fill="#ffc107" /><circle cx="18" cy="11" r="3" fill="#66bb6a" /><circle cx="14" cy="19" r="3" fill="#4caf50" />
+     </svg><span class="font-extrabold text-lg">Seni Rupa</span>
+    </div><button onclick="goTo('pageDashboard')" class="text-white opacity-70 hover:opacity-100 flex items-center gap-1 text-sm"><i data-lucide="home" style="width:16px;height:16px"></i> Dashboard</button>
+   </header>
+   <div class="w-full max-w-4xl mx-auto px-4 py-8 flex-1">
+    <div class="text-center mb-10 slide-up">
+     <h2 class="text-2xl md:text-3xl font-black mb-2" style="font-family:'Playfair Display',serif;color:#302b63;">📚 Beranda Pembelajaran</h2>
+     <p class="text-gray-500">Pilih menu di bawah untuk mulai belajar atau mengerjakan tugas</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+     <div onclick="goTo('pageMateri')" class="card-hover cursor-pointer rounded-2xl p-6 bg-white shadow-lg border-2 border-transparent hover:border-green-300 slide-up" style="animation-delay:0.1s">
+      <div class="w-14 h-14 rounded-xl gradient-cool flex items-center justify-center mb-4">
+       <i data-lucide="book-open" style="width:28px;height:28px;color:#fff"></i>
+      </div>
+      <h3 class="text-xl font-extrabold mb-2" style="color:#1a5c3a;">Pelajari Seni Rupa</h3>
+      <p class="text-gray-500 text-sm leading-relaxed">Pelajari materi tentang Menanggapi Karya Seni Rupa: Umpan Balik, Dampak Karya, dan Nilai Karya secara lengkap.</p>
+      <div class="mt-4 flex items-center gap-1 text-green-600 font-bold text-sm"><span>Buka Materi</span><i data-lucide="chevron-right" style="width:16px;height:16px"></i>
+      </div>
+     </div>
+     <div onclick="goTo('pageTugas')" class="card-hover cursor-pointer rounded-2xl p-6 bg-white shadow-lg border-2 border-transparent hover:border-orange-300 slide-up" style="animation-delay:0.2s">
+      <div class="w-14 h-14 rounded-xl gradient-warm flex items-center justify-center mb-4">
+       <i data-lucide="edit-3" style="width:28px;height:28px;color:#fff"></i>
+      </div>
+      <h3 class="text-xl font-extrabold mb-2" style="color:#1a5c3a;">Kerjakan Tugas</h3>
+      <p class="text-gray-500 text-sm leading-relaxed">Kerjakan soal Pilihan Ganda (10 soal) dan Isian Singkat (5 soal) untuk menguji pemahamanmu.</p>
+      <div class="mt-4 flex items-center gap-1 text-orange-600 font-bold text-sm"><span>Mulai Tugas</span><i data-lucide="chevron-right" style="width:16px;height:16px"></i>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- PAGE 3: MATERI -->
+  <div id="pageMateri" class="page flex-col h-full overflow-auto" style="background:#f8f7ff;">
+   <header class="w-full px-6 py-4 flex items-center justify-between sticky top-0 z-20 shadow-sm" style="background:#1a5c3a;">
+    <div class="flex items-center gap-2 text-white"><button onclick="goTo('pageHome')" class="hover:opacity-80"><i data-lucide="arrow-left" style="width:20px;height:20px;color:#fff"></i></button> <span class="font-bold">Materi Seni Rupa</span>
+    </div>
+   </header>
+   <div class="w-full max-w-3xl mx-auto px-4 py-8 flex-1">
+    <div class="flex gap-2 mb-6 flex-wrap"><button class="tab-btn active-tab px-4 py-2 rounded-full text-sm font-bold text-white" style="background:#2d8659;" onclick="showTab('tab1',this)">Umpan Balik</button> <button class="tab-btn bg-white px-4 py-2 rounded-full text-sm font-bold text-gray-500" onclick="showTab('tab2',this)">Dampak Karya</button> <button class="tab-btn bg-white px-4 py-2 rounded-full text-sm font-bold text-gray-500" onclick="showTab('tab3',this)">Nilai Karya</button>
+    </div>
+    <div id="tab1" class="tab-content fade-in">
+     <div class="bg-white rounded-2xl p-6 shadow-md mb-6">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+        <i data-lucide="message-circle" style="width:20px;height:20px;color:#2d8659"></i>
+       </div>
+       <h3 class="text-xl font-extrabold" style="color:#1a5c3a;">Umpan Balik terhadap Karya Seni Rupa</h3>
+      </div>
+      <div class="space-y-4 text-gray-700 text-sm leading-relaxed">
+       <p><strong>Umpan balik (feedback)</strong> dalam seni rupa adalah tanggapan, respons, atau komentar yang diberikan seseorang terhadap suatu karya seni. Umpan balik bisa berasal dari teman, guru, kritikus seni, atau masyarakat umum.</p>
+       <div class="bg-indigo-50 rounded-xl p-4 border-l-4 border-indigo-400">
+        <p class="font-bold text-indigo-700 mb-2">🎯 Tujuan Umpan Balik:</p>
+        <ul class="list-disc ml-5 space-y-1">
+         <li>Membantu seniman memahami <strong>kekuatan dan kelemahan</strong> karyanya</li>
+         <li>Memberikan <strong>perspektif baru</strong> yang mungkin tidak disadari seniman</li>
+         <li>Mendorong <strong>perkembangan kreativitas</strong> dan teknik berkarya</li>
+         <li>Membangun <strong>dialog dan komunikasi</strong> antara seniman dan penikmat seni</li>
+        </ul>
+       </div>
+       <div class="bg-green-50 rounded-xl p-4 border-l-4 border-green-400 mt-4">
+        <p class="font-bold text-green-700 mb-3">📋 Jenis-Jenis Umpan Balik:</p>
+        <div class="space-y-3 text-sm">
+         <div>
+          <p class="font-bold text-green-700">1. Umpan Balik Deskriptif</p>
+          <p>Menggambarkan apa yang terlihat pada karya tanpa memberikan penilaian. Contoh: "Lukisan ini menggunakan warna-warna cerah dan goresan yang dinamis."</p>
+         </div>
+         <div>
+          <p class="font-bold text-green-700">2. Umpan Balik Interpretatif</p>
+          <p>Menafsirkan makna atau pesan yang terkandung dalam karya. Contoh: "Saya merasa karya ini menggambarkan perasaan kesepian dan harapan."</p>
+         </div>
+         <div>
+          <p class="font-bold text-green-700">3. Umpan Balik Evaluatif</p>
+          <p>Memberikan penilaian baik atau buruk terhadap karya. Contoh: "Karya ini sangat bagus karena komposisi dan penggunaan warna yang harmonis."</p>
+         </div>
+         <div>
+          <p class="font-bold text-green-700">4. Umpan Balik Konstruktif</p>
+          <p>Memberikan saran dan masukan untuk perbaikan. Contoh: "Bagusnya lagi ditambah detail di area tertentu agar lebih menarik."</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-400 mt-4">
+        <p class="font-bold text-blue-700 mb-2">✅ Cara Memberikan Umpan Balik yang Baik:</p>
+        <ul class="list-disc ml-5 space-y-1 text-sm">
+         <li>Amati karya dengan seksama dan teliti</li>
+         <li>Gunakan bahasa yang sopan dan menghormati</li>
+         <li>Berikan alasan mengapa Anda mengatakan hal tersebut</li>
+         <li>Mulai dengan hal-hal positif sebelum memberikan kritik</li>
+         <li>Hindari menyerang pribadi seniman</li>
+         <li>Beri kesempatan seniman untuk merespons</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div id="tab2" class="tab-content hidden">
+     <div class="bg-white rounded-2xl p-6 shadow-md mb-6 fade-in">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
+        <i data-lucide="zap" style="width:20px;height:20px;color:#ff9800"></i>
+       </div>
+       <h3 class="text-xl font-extrabold" style="color:#1a5c3a;">Dampak Karya Seni Rupa</h3>
+      </div>
+      <div class="space-y-4 text-gray-700 text-sm leading-relaxed">
+       <p><strong>Dampak karya seni rupa</strong> adalah pengaruh atau efek yang ditimbulkan suatu karya seni terhadap penikmatnya, masyarakat, budaya, dan lingkungan. Setiap karya seni memiliki kekuatan untuk menggerakkan emosi, pikiran, bahkan tindakan.</p>
+       <div class="bg-orange-50 rounded-xl p-4 border-l-4 border-orange-400">
+        <p class="font-bold text-orange-700 mb-3">🌟 Lima Jenis Dampak Utama:</p>
+        <div class="space-y-3 text-sm">
+         <div>
+          <p class="font-bold text-orange-700">1. Dampak Emosional</p>
+          <p>Membangkitkan perasaan dan emosi penonton seperti senang, sedih, takjub, atau terharu. Contoh: Melihat lukisan langit malam yang indah dapat membuat kita merasa tenang dan damai.</p>
+         </div>
+         <div>
+          <p class="font-bold text-orange-700">2. Dampak Intelektual</p>
+          <p>Mengajak penikmat berpikir kritis, merenung, dan merefleksikan diri. Contoh: Karya seni yang mengangkat isu lingkungan dapat membuat kita sadar pentingnya menjaga alam.</p>
+         </div>
+         <div>
+          <p class="font-bold text-orange-700">3. Dampak Sosial</p>
+          <p>Menyatukan masyarakat, mengangkat isu sosial, dan menciptakan perubahan positif. Contoh: Mural seni jalanan yang mengkritik ketidakadilan dapat menginspirasi gerakan sosial.</p>
+         </div>
+         <div>
+          <p class="font-bold text-orange-700">4. Dampak Budaya</p>
+          <p>Melestarikan warisan budaya, tradisi, dan identitas suatu bangsa. Contoh: Batik Indonesia sebagai karya seni melestarikan budaya lokal dan menjadi identitas nasional.</p>
+         </div>
+         <div>
+          <p class="font-bold text-orange-700">5. Dampak Ekonomi</p>
+          <p>Memiliki nilai jual yang tinggi, menggerakkan industri kreatif, dan menciptakan lapangan kerja. Contoh: Karya seni terkenal dapat terjual dengan harga jutaan rupiah di pelelangan.</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-400 mt-4">
+        <p class="font-bold text-blue-700 mb-3">💡 Contoh Dampak Karya Seni Terkenal:</p>
+        <div class="space-y-2 text-sm">
+         <p><strong>Guernica (Pablo Picasso):</strong> Karya ini dampak sosial dan intelektual yang kuat dengan mengkritik perang dan kekerasan.</p>
+         <p><strong>Starry Night (Vincent van Gogh):</strong> Memiliki dampak emosional yang mendalam, membuat penikmat merasa terhubung dengan keindahan alam.</p>
+         <p><strong>Candi Borobudur (Dinasti Sailendra):</strong> Memiliki dampak budaya, historis, dan ekonomi (pariwisata) yang sangat besar bagi Indonesia.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div id="tab3" class="tab-content hidden">
+     <div class="bg-white rounded-2xl p-6 shadow-md mb-6 fade-in">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+        <i data-lucide="star" style="width:20px;height:20px;color:#059669"></i>
+       </div>
+       <h3 class="text-xl font-extrabold" style="color:#1a5c3a;">Nilai Karya Seni Rupa</h3>
+      </div>
+      <div class="space-y-4 text-gray-700 text-sm leading-relaxed">
+       <p><strong>Nilai karya seni rupa</strong> adalah kadar atau bobot yang terkandung dalam suatu karya seni, baik yang bersifat visual (terlihat) maupun non-visual (tersirat). Nilai ini menentukan kualitas, makna, dan pentingnya sebuah karya seni.</p>
+       <div class="bg-emerald-50 rounded-xl p-4 border-l-4 border-emerald-400">
+        <p class="font-bold text-emerald-700 mb-3">💎 Tujuh Jenis Nilai Karya Seni:</p>
+        <div class="space-y-3 text-sm">
+         <div>
+          <p class="font-bold text-emerald-700">1. Nilai Estetis (Keindahan Visual)</p>
+          <p>Keindahan visual dari pengolahan unsur-unsur rupa seperti garis, bentuk, warna, tekstur, dan komposisi. Contoh: Harmoni warna dalam lukisan atau keseimbangan bentuk dalam patung.</p>
+         </div>
+         <div>
+          <p class="font-bold text-emerald-700">2. Nilai Ekspresi (Ungkapan Perasaan)</p>
+          <p>Kemampuan karya dalam mengungkapkan perasaan, emosi, dan ide-ide seniman secara kuat dan jelas. Contoh: Warna-warna suram dalam lukisan dapat mengekspresikan kesedihan atau keputusasaan.</p>
+         </div>
+         <div>
+          <p class="font-bold text-emerald-700">3. Nilai Simbolis (Makna Tersembunyi)</p>
+          <p>Makna atau simbol yang terkandung dalam karya yang tidak langsung terlihat di permukaan. Contoh: Bunga teratai dalam seni Asia melambangkan kesucian dan kebijaksanaan.</p>
+         </div>
+         <div>
+          <p class="font-bold text-emerald-700">4. Nilai Historis (Rekaman Sejarah)</p>
+          <p>Karya seni yang merekam peristiwa sejarah atau menjadi saksi zaman tertentu, sehingga bernilai untuk penelitian dan pendokumentasian. Contoh: Relief Candi Borobudur merekam kehidupan zaman kerajaan.</p>
+         </div>
+         <div>
+          <p class="font-bold text-emerald-700">5. Nilai Sosial (Cerminan Masyarakat)</p>
+          <p>Karya yang mencerminkan kondisi masyarakat, isu sosial, dan nilai-nilai budaya setempat. Contoh: Seni lukis yang mengangkat perjuangan rakyat atau keadaan masyarakat kecil.</p>
+         </div>
+         <div>
+          <p class="font-bold text-emerald-700">6. Nilai Ekonomis (Nilai Jual)</p>
+          <p>Nilai jual dan harga karya di pasar seni. Karya terkenal atau terbatas edisi dapat memiliki nilai ekonomis yang sangat tinggi. Contoh: Karya Soedjojono terjual jutaan rupiah di pelelangan.</p>
+         </div>
+         <div>
+          <p class="font-bold text-emerald-700">7. Nilai Edukasi (Pembelajaran)</p>
+          <p>Karya seni yang mengandung pelajaran, pengetahuan, atau pesan edukatif bagi penonton. Contoh: Poster kesehatan yang dirancang dengan indah sambil menyampaikan informasi penting.</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-purple-50 rounded-xl p-4 border-l-4 border-purple-400 mt-4">
+        <p class="font-bold text-purple-700 mb-3">🎨 Cara Menilai Karya Seni Rupa:</p>
+        <div class="space-y-2 text-sm">
+         <p><strong>1. Pengamatan Langsung:</strong> Lihat karya dengan seksama dari berbagai sudut dan jarak.</p>
+         <p><strong>2. Analisis Formal:</strong> Perhatikan unsur-unsur seperti garis, warna, bentuk, tekstur, dan komposisinya.</p>
+         <p><strong>3. Interpretasi:</strong> Pahami makna, pesan, dan apa yang ingin disampaikan seniman.</p>
+         <p><strong>4. Konteks Historis:</strong> Ketahui latar belakang, zaman, dan budaya saat karya dibuat.</p>
+         <p><strong>5. Pertimbangan Keseluruhan:</strong> Gabungkan semua aspek untuk memberikan penilaian yang adil dan lengkap.</p>
+        </div>
+       </div>
+       <div class="bg-pink-50 rounded-xl p-4 border-l-4 border-pink-400 mt-4">
+        <p class="font-bold text-pink-700 mb-3">⭐ Contoh Karya dan Nilainya:</p>
+        <div class="space-y-2 text-sm">
+         <p><strong>Mona Lisa (Leonardo da Vinci):</strong> Nilai estetis tinggi (komposisi sempurna), nilai ekspresi (senyum misterius), nilai historis (karya abad 16), nilai ekonomis (sangat mahal).</p>
+         <p><strong>Batik Indonesia:</strong> Nilai budaya (warisan tradisional), nilai sosial (cerminan kehidupan), nilai estetis (motif indah), nilai ekonomis (industri besar).</p>
+         <p><strong>The Scream (Edvard Munch):</strong> Nilai ekspresi (mengekspresikan ketakutan), nilai psikologis (beresonansi dengan perasaan modern), nilai historis (karya modernisme awal).</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- PAGE 4: TUGAS - INI SOAL YANG HARDCODED -->
+  <div id="pageTugas" class="page flex-col h-full overflow-auto" style="background:#f8f7ff;">
+   <header class="w-full px-6 py-4 flex items-center justify-between sticky top-0 z-20 shadow-sm" style="background:#1a5c3a;">
+    <div class="flex items-center gap-2 text-white"><button onclick="goTo('pageHome')" class="hover:opacity-80"><i data-lucide="arrow-left" style="width:20px;height:20px;color:#fff"></i></button> <span class="font-bold">Kerjakan Tugas</span>
+    </div>
+   </header>
+   <div class="w-full max-w-3xl mx-auto px-4 py-8 flex-1">
+    <div class="bg-gradient-to-r from-green-600 to-orange-600 rounded-2xl p-6 text-white mb-6 shadow-lg slide-up" style="background:linear-gradient(135deg,#2d8659,#ff9800);">
+     <div class="flex items-center gap-2 mb-3">
+      <i data-lucide="info" style="width:22px;height:22px"></i>
+      <h3 class="text-lg font-extrabold">Petunjuk Pengerjaan</h3>
+     </div>
+     <ol class="list-decimal ml-5 space-y-1 text-sm opacity-90">
+      <li>Baca setiap soal dengan teliti dan cermat</li>
+      <li>Soal terdiri dari <strong>10 Pilihan Ganda</strong> dan <strong>5 Isian Singkat</strong></li>
+      <li>Untuk Pilihan Ganda, pilih <strong>satu jawaban</strong> yang paling tepat</li>
+      <li>Untuk Isian Singkat, jawab dengan singkat, jelas, dan tepat</li>
+      <li>Pastikan semua soal terjawab sebelum selesai</li>
+     </ol>
+     <div class="mt-4 bg-white/20 rounded-xl p-3 text-center">
+      <p class="blink-text text-yellow-200" style="font-size:1.05rem;text-shadow:0 0 10px rgba(255,255,0,0.5);">✏️ AYO TULIS JAWABAN DI BUKU TUGASMU! ✏️</p>
+     </div>
+    </div><!-- PILIHAN GANDA -->
+    <div class="mb-8">
+     <div class="flex items-center gap-2 mb-4">
+      <div class="w-8 h-8 rounded-lg text-white flex items-center justify-center font-bold text-sm" style="background:#2d8659;">
+       <span>PG</span>
+      </div>
+      <h3 class="text-lg font-extrabold" style="color:#1a5c3a;">Soal Pilihan Ganda</h3>
+     </div>
+     <div class="space-y-5">
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">1. Tanggapan, respons, atau komentar yang diberikan seseorang terhadap suatu karya seni rupa disebut ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg1"><span>Kritik seni</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg1"><span>Umpan balik</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg1"><span>Apresiasi seni</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg1"><span>Pameran seni</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">2. Umpan balik yang menggambarkan apa yang terlihat pada karya tanpa memberikan penilaian disebut umpan balik ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg2"><span>Evaluatif</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg2"><span>Konstruktif</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg2"><span>Deskriptif</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg2"><span>Interpretatif</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">3. "Saya merasa lukisan ini menggambarkan kesedihan dan kesendirian." Ini merupakan umpan balik ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg3"><span>Deskriptif</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg3"><span>Interpretatif</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg3"><span>Evaluatif</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg3"><span>Konstruktif</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">4. Dampak karya seni yang membangkitkan perasaan senang, sedih, atau takjub termasuk dampak ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg4"><span>Intelektual</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg4"><span>Sosial</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg4"><span>Budaya</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg4"><span>Emosional</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">5. Batik sebagai identitas bangsa Indonesia merupakan dampak karya seni dalam bidang ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg5"><span>Ekonomi</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg5"><span>Sosial</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg5"><span>Budaya</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg5"><span>Emosional</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">6. Keindahan visual dari pengolahan unsur-unsur rupa disebut nilai ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg6"><span>Ekspresi</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg6"><span>Estetis</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg6"><span>Simbolis</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg6"><span>Historis</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">7. Kemampuan karya seni dalam mengungkapkan perasaan seniman disebut nilai ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg7"><span>Estetis</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg7"><span>Sosial</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg7"><span>Ekspresi</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg7"><span>Ekonomis</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">8. Metode kritik seni: deskripsi, analisis, interpretasi, evaluasi dikemukakan oleh ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg8"><span>Vincent van Gogh</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg8"><span>Pablo Picasso</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg8"><span>Edmund Burke Feldman</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg8"><span>Leonardo da Vinci</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">9. Relief Candi Borobudur yang merekam kehidupan masa kerajaan adalah nilai ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg9"><span>Estetis</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg9"><span>Ekonomis</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg9"><span>Historis</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg9"><span>Ekspresi</span></label>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#2d8659;">
+       <p class="font-bold mb-3 text-gray-800">10. Langkah pertama memberikan umpan balik yang baik adalah ...</p>
+       <div class="space-y-2"><label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg10"><span>Langsung memberikan penilaian</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg10"><span>Mengamati karya dengan seksama</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg10"><span>Membandingkan dengan karya lain</span></label> <label class="quiz-option rounded-lg p-3 flex items-center gap-3"><input type="radio" name="pg10"><span>Mencari kelemahan karya</span></label>
+       </div>
+      </div>
+     </div>
+    </div><!-- ISIAN SINGKAT -->
+    <div class="mb-8">
+     <div class="flex items-center gap-2 mb-4">
+      <div class="w-8 h-8 rounded-lg text-white flex items-center justify-center font-bold text-sm" style="background:#ff9800;">
+       <span>IS</span>
+      </div>
+      <h3 class="text-lg font-extrabold" style="color:#302b63;">Soal Isian Singkat</h3>
+     </div>
+     <div class="space-y-5">
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#ff9800;">
+       <p class="font-bold mb-3 text-gray-800">1. Apa yang dimaksud dengan umpan balik?</p><input type="text" placeholder="Tulis jawabanmu di sini..." class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-orange-400">
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#ff9800;">
+       <p class="font-bold mb-3 text-gray-800">2. Sebutkan 2 jenis umpan balik!</p><input type="text" placeholder="Tulis jawabanmu di sini..." class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-orange-400">
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#ff9800;">
+       <p class="font-bold mb-3 text-gray-800">3. Apa dampak emosional dari karya seni rupa?</p><input type="text" placeholder="Tulis jawabanmu di sini..." class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-orange-400">
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#ff9800;">
+       <p class="font-bold mb-3 text-gray-800">4. Apa perbedaan nilai estetis dan nilai ekspresi?</p><input type="text" placeholder="Tulis jawabanmu di sini..." class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-orange-400">
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border-l-4" style="border-color:#ff9800;">
+       <p class="font-bold mb-3 text-gray-800">5. Sebutkan 2 nilai karya seni rupa selain nilai estetis!</p><input type="text" placeholder="Tulis jawabanmu di sini..." class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-orange-400">
+      </div>
+     </div>
+    </div>
+    <div class="bg-yellow-50 border-2 border-yellow-400 rounded-2xl p-5 text-center mb-8">
+     <p class="blink-text text-yellow-700" style="font-size:1.15rem;">📖 TULIS SEMUA JAWABAN DI BUKU TUGASMU! 📖</p>
+     <p class="text-yellow-600 text-sm mt-2">Kumpulkan buku tugas kepada guru pada pertemuan berikutnya</p>
+    </div>
+   </div>
+  </div>
+  <script>
+function goTo(pageId){
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(pageId);
+  if(page) {
+    page.classList.add('active');
+    page.scrollTop = 0;
+  }
+  setTimeout(() => lucide.createIcons(), 50);
+}
+
+function showTab(tabId, btn){
+  const tabs = document.querySelectorAll('.tab-content');
+  tabs.forEach(t => {
+    t.classList.add('hidden');
+    t.classList.remove('fade-in');
+  });
+  
+  const btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(b => {
+    b.classList.remove('active-tab');
+    b.classList.add('bg-white', 'text-gray-500');
+  });
+  
+  const tab = document.getElementById(tabId);
+  if(tab) {
+    tab.classList.remove('hidden');
+    tab.classList.add('fade-in');
+  }
+  
+  btn.classList.add('active-tab');
+  btn.classList.remove('bg-white', 'text-gray-500');
+  
+  setTimeout(() => lucide.createIcons(), 50);
+}
+
+const defaultConfig = {
+  welcome_title: "Selamat Datang di Tugas Daring 2",
+  date_text: "Selasa, 21 April 2026",
+  background_color: "#0f0c29",
+  surface_color: "#ffffff",
+  text_color: "#302b63",
+  primary_action: "#6366f1",
+  secondary_action: "#ff6b35",
+  font_family: "Nunito",
+  font_size: 16
+};
+
+function applyConfig(config){
+  const el = (id) => document.getElementById(id);
+  const title = el('welcomeTitle');
+  if(title) {
+    const text = config.welcome_title || defaultConfig.welcome_title;
+    title.innerHTML = text.replace(/(Tugas Daring 2)/, '<br>$1');
+  }
+  
+  const date = el('dateText');
+  if(date) {
+    date.textContent = '📅 ' + (config.date_text || defaultConfig.date_text);
+  }
+
+  const font = config.font_family || defaultConfig.font_family;
+  document.body.style.fontFamily = font + ', Nunito, sans-serif';
+
+  const base = config.font_size || defaultConfig.font_size;
+  document.body.style.fontSize = base + 'px';
+}
+
+if(window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async(config) => { applyConfig(config); },
+    mapToCapabilities: (config) => ({
+      recolorables: [],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({font_family: v}); } },
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({font_size: v}); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["welcome_title", config.welcome_title || defaultConfig.welcome_title],
+      ["date_text", config.date_text || defaultConfig.date_text]
+    ])
+  });
+}
+
+setTimeout(() => {
+  lucide.createIcons();
+}, 50);
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ef56d7d43fa244a',t:'MTc3NjcwMTUxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
